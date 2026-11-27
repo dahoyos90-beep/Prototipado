@@ -10,11 +10,14 @@
    ================================================================ */
 .form-container {
     max-width: 100%;
-    padding: var(--spacing-lg);          /* ✅ Punto 5: Más padding en móvil */
+    padding: var(--spacing-lg);
+    /* ✅ Punto 5: Más padding en móvil */
     background-color: var(--color-white);
     border-radius: var(--radius-lg);
-    border: 1px solid var(--color-gray-200); /* ✅ Punto 3: Borde más delgado */
-    box-shadow: var(--shadow-sm);       /* ✅ Punto 3: Sombra más suave */
+    border: 1px solid var(--color-gray-200);
+    /* ✅ Punto 3: Borde más delgado */
+    box-shadow: var(--shadow-sm);
+    /* ✅ Punto 3: Sombra más suave */
     transition: box-shadow var(--transition-normal);
 }
 
@@ -23,7 +26,8 @@
 }
 
 .form-container .form-title {
-    font-size: 1.4rem;                  /* ✅ Punto 4: Título más grande */
+    font-size: 1.4rem;
+    /* ✅ Punto 4: Título más grande */
     font-weight: 700;
     color: var(--color-primary-dark);
     margin-bottom: var(--spacing-lg);
@@ -35,14 +39,16 @@
    2. GRUPOS DE CAMPOS (mejorado)
    ================================================================ */
 .form-group {
-    margin-bottom: var(--spacing-xl);   /* ✅ Punto 5: Más espacio entre campos */
+    margin-bottom: var(--spacing-xl);
+    /* ✅ Punto 5: Más espacio entre campos */
 }
 
 .form-group label {
     display: block;
     font-family: var(--font-secondary);
     font-weight: 600;
-    font-size: 0.95rem;                /* ✅ Punto 4: Etiquetas más legibles */
+    font-size: 0.95rem;
+    /* ✅ Punto 4: Etiquetas más legibles */
     color: var(--color-gray-800);
     margin-bottom: var(--spacing-xs);
     line-height: 1.4;
@@ -61,16 +67,20 @@
 .form-control {
     display: block;
     width: 100%;
-    padding: 0.85rem 1.2rem;           /* ✅ Punto 5: Padding más generoso */
+    padding: 0.85rem 1.2rem;
+    /* ✅ Punto 5: Padding más generoso */
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.5;
     color: var(--color-gray-800);
     background-color: var(--color-white);
-    border: 2px solid var(--color-gray-200); /* ✅ Punto 3: Borde consistente */
-    border-radius: var(--radius-md);    /* ✅ Punto 7: 8px consistente */
-    transition: border-color var(--transition-normal), 
-                box-shadow var(--transition-normal); /* ✅ Punto 10: Transición más suave */
+    border: 2px solid var(--color-gray-200);
+    /* ✅ Punto 3: Borde consistente */
+    border-radius: var(--radius-md);
+    /* ✅ Punto 7: 8px consistente */
+    transition: border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+    /* ✅ Punto 10: Transición más suave */
     appearance: none;
     -webkit-appearance: none;
 }
@@ -86,12 +96,14 @@
 .form-control[type="url"],
 select.form-control,
 textarea.form-control {
-    min-height: 52px;                  /* ✅ Punto 5: Altura táctil más generosa */
+    min-height: 52px;
+    /* ✅ Punto 5: Altura táctil más generosa */
 }
 
 /* Textareas específicas */
 textarea.form-control {
-    min-height: 140px;                 /* ✅ Punto 5: Altura inicial más grande */
+    min-height: 140px;
+    /* ✅ Punto 5: Altura inicial más grande */
     resize: vertical;
     font-family: var(--font-body);
 }
@@ -137,7 +149,18 @@ select.form-control option {
 }
 
 /* ================================================================
-   5. RADIO BUTTONS Y CHECKBOXES (mejorados)
+   5. RADIO BUTTONS Y CHECKBOXES
+   ================================================================
+   CORRECCIÓN: antes se ocultaba el <input> (position:absolute; opacity:0;
+   pointer-events:none) y la casilla "marcada" se dibujaba con
+   `input:checked + label::before`. Pero en el HTML el <input> va DENTRO del
+   <label> (ver Perfil > selección múltiple), así que `+ label` nunca coincidía:
+   las casillas nunca se veían marcadas, y el input oculto y posicionado de
+   forma absoluta provocaba saltos de scroll al hacer clic.
+
+   Ahora el input nativo queda VISIBLE (con accent-color) y funciona igual si
+   va dentro del <label> o antes de él. La opción marcada se resalta con
+   :has() en los navegadores que lo soportan; si no, se ve la casilla nativa.
    ================================================================ */
 .radio-group,
 .checkbox-group {
@@ -148,17 +171,6 @@ select.form-control option {
     padding-top: var(--spacing-xs);
 }
 
-/* Ocultar el input nativo y usar un diseño personalizado */
-.radio-group input[type="radio"],
-.checkbox-group input[type="checkbox"] {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-}
-
-/* ✅ Punto 7: Etiqueta con bordes redondeados y transición */
 .radio-group label,
 .checkbox-group label {
     display: inline-flex;
@@ -169,68 +181,57 @@ select.form-control option {
     font-size: 0.95rem;
     color: var(--color-gray-800);
     cursor: pointer;
-    padding: 0.5rem 1rem;             /* ✅ Punto 5: Padding más generoso */
+    padding: 0.5rem 1rem;
     border: 2px solid var(--color-gray-200);
-    border-radius: var(--radius-md);  /* ✅ Punto 7: 8px consistente */
+    border-radius: var(--radius-md);
     background-color: var(--color-white);
-    transition: all var(--transition-normal); /* ✅ Punto 10: Transición más suave */
+    transition: all var(--transition-normal);
     user-select: none;
     -webkit-user-select: none;
     margin-bottom: 0;
 }
 
-/* ✅ Punto 8: Tamaño uniforme de los indicadores */
-.radio-group label::before,
-.checkbox-group label::before {
-    content: '';
-    display: inline-block;
-    width: 22px;                     /* ✅ Punto 8: Tamaño uniforme */
-    height: 22px;
-    border: 2px solid var(--color-gray-400);
-    border-radius: 50%;
-    background-color: var(--color-white);
-    transition: all var(--transition-normal);
+/* Input nativo visible y táctil */
+.radio-group input[type="radio"],
+.checkbox-group input[type="checkbox"] {
     flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--color-primary);
 }
 
-.checkbox-group label::before {
-    border-radius: var(--radius-sm);
-}
-
-/* Cuando está seleccionado */
-.radio-group input[type="radio"]:checked + label::before {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary);
-    box-shadow: inset 0 0 0 4px var(--color-white);
-}
-
-.checkbox-group input[type="checkbox"]:checked + label::before {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 14px;
-}
-
-/* Hover sobre el label */
+/* Hover sobre la opción */
 .radio-group label:hover,
 .checkbox-group label:hover {
     border-color: var(--color-primary-light);
     background-color: var(--color-gray-100);
 }
 
-/* Cuando el input está enfocado (accesibilidad) */
-.radio-group input[type="radio"]:focus + label,
-.checkbox-group input[type="checkbox"]:focus + label {
+/* Opción marcada (el input va dentro del label) */
+.radio-group label:has(input:checked),
+.checkbox-group label:has(input:checked) {
+    border-color: var(--color-primary);
+    background-color: #EFF6FF;
+}
+
+/* Foco accesible (teclado) */
+.radio-group label:focus-within,
+.checkbox-group label:focus-within {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
 
 /* Estado deshabilitado */
-.radio-group input[type="radio"]:disabled + label,
-.checkbox-group input[type="checkbox"]:disabled + label {
+.radio-group label:has(input:disabled),
+.checkbox-group label:has(input:disabled) {
     opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.radio-group input:disabled,
+.checkbox-group input:disabled {
     cursor: not-allowed;
 }
 
@@ -272,11 +273,11 @@ select.form-control option {
     color: #DC2626;
 }
 
-.form-control.is-valid ~ .valid-feedback {
+.form-control.is-valid~.valid-feedback {
     display: block;
 }
 
-.form-control.is-invalid ~ .invalid-feedback {
+.form-control.is-invalid~.invalid-feedback {
     display: block;
 }
 
@@ -319,13 +320,15 @@ select.form-control option {
 /* --- Tablets (min-width: 768px) --- */
 @media (min-width: 768px) {
     .form-container {
-        padding: var(--spacing-xl);    /* ✅ Punto 5: Más padding en tablet */
+        padding: var(--spacing-xl);
+        /* ✅ Punto 5: Más padding en tablet */
         max-width: 90%;
         margin: 0 auto;
     }
 
     .form-group {
-        margin-bottom: var(--spacing-xxl); /* ✅ Punto 5: Más espacio entre campos */
+        margin-bottom: var(--spacing-xxl);
+        /* ✅ Punto 5: Más espacio entre campos */
     }
 
     .form-control {

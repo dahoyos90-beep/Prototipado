@@ -271,6 +271,7 @@ function construirTarjetaComite(c: IComite): string {
                     class="btn btn-sm btn-danger btn-eliminar"
                     data-id="${escaparHTML(c.id)}"
                     title="Eliminar comité"
+                    aria-label="Eliminar comité"
                     type="button"
                 >🗑️</button>
             </div>

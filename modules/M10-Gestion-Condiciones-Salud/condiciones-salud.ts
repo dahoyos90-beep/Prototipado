@@ -144,7 +144,7 @@ export function init(contenedor: HTMLElement): void {
 
             const accionesHTML = esRolEmpresa
                 ? '—'
-                : `<button class="btn btn-sm btn-danger btn-eliminar-emo" data-id="${escaparHTML(e.id)}">🗑️</button>`;
+                : `<button class="btn btn-sm btn-danger btn-eliminar-emo" data-id="${escaparHTML(e.id)}" title="Eliminar examen médico" aria-label="Eliminar examen médico">🗑️</button>`;
 
             return `
                 <tr>
@@ -246,7 +246,7 @@ export function init(contenedor: HTMLElement): void {
         encuestaTbody.innerHTML = encuestas.map(e => {
             const accionesHTML = esRolEmpresa
                 ? '—'
-                : `<button class="btn btn-sm btn-danger btn-eliminar-encuesta" data-id="${escaparHTML(e.id)}">🗑️</button>`;
+                : `<button class="btn btn-sm btn-danger btn-eliminar-encuesta" data-id="${escaparHTML(e.id)}" title="Eliminar encuesta" aria-label="Eliminar encuesta">🗑️</button>`;
 
             return `
                 <tr>

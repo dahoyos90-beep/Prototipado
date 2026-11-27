@@ -327,8 +327,8 @@ export function init(contenedor: HTMLElement): void {
                 if (estadoEliminacion === 'EnProceso') {
                     acciones.push(`<button class="btn btn-sm btn-success btn-recuperar" data-id="${escaparHTML(e.id)}">🔄 Recuperar</button>`);
                 } else {
-                    acciones.push(`<button class="btn btn-sm btn-outline btn-editar" data-id="${escaparHTML(e.id)}">✏️</button>`);
-                    acciones.push(`<button class="btn btn-sm btn-danger btn-eliminar" data-id="${escaparHTML(e.id)}">🗑️</button>`);
+                    acciones.push(`<button class="btn btn-sm btn-outline btn-editar" data-id="${escaparHTML(e.id)}" title="Editar empresa" aria-label="Editar empresa">✏️</button>`);
+                    acciones.push(`<button class="btn btn-sm btn-danger btn-eliminar" data-id="${escaparHTML(e.id)}" title="Eliminar empresa" aria-label="Eliminar empresa">🗑️</button>`);
                 }
 
                 accionesHTML = `<div class="actions-cell">${acciones.join(' ')}</div>`;

@@ -500,8 +500,8 @@ export function init(contenedor: HTMLElement): void {
                     <td class="text-right">${totalHoras.toFixed(2)}</td>
                     <td>
                         <div class="actions-cell">
-                            <button class="btn btn-sm btn-outline btn-editar-evento" data-id="${escaparHTML(e.id)}">✏️</button>
-                            <button class="btn btn-sm btn-danger btn-eliminar-evento" data-id="${escaparHTML(e.id)}">🗑️</button>
+                            <button class="btn btn-sm btn-outline btn-editar-evento" data-id="${escaparHTML(e.id)}" title="Editar evento" aria-label="Editar evento">✏️</button>
+                            <button class="btn btn-sm btn-danger btn-eliminar-evento" data-id="${escaparHTML(e.id)}" title="Eliminar evento" aria-label="Eliminar evento">🗑️</button>
                         </div>
                     </td>
                 </tr>

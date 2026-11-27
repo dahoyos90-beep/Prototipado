@@ -42,8 +42,8 @@ import {
     ejecutarConAdvertencia,
     inicializarAdvertencia
 } from './advertencia-cambios.js';
-import { mostrarModalAdvertencia } from './interfaces/modal-advertencia.js';
-import { abrirModalSeleccionEmpresa } from './interfaces/modal-seleccion-empresa.js';
+import { mostrarModalAdvertencia } from './components/modal-advertencia.js';
+import { abrirModalSeleccionEmpresa } from './components/modal-seleccion-empresa.js';
 import { inicializarNotificacionesUI } from './notificaciones-ui.js';
 import { verificarAlertasEliminacion } from './notificaciones.js';
 import { storageEmpresas } from './storage.js';

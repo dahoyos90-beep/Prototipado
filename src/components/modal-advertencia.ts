@@ -1,5 +1,5 @@
 /**
- * src/interfaces/modal-advertencia.ts
+ * src/components/modal-advertencia.ts
  * 
  * Lógica del modal de advertencia de cambios sin guardar.
  * Se conecta con advertencia-cambios.ts mediante configurarModalAdvertencia().
@@ -9,6 +9,13 @@
  * - Mostrar y ocultar el modal.
  * - Gestionar los callbacks de confirmación y cancelación.
  * 
+ * Movido desde src/interfaces/ → src/components/ (T13 de auditoría):
+ * src/interfaces/ debe contener solo definiciones de tipos e interfaces TS,
+ * no controladores de UI con lógica DOM.
+ * 
+ * @version 1.0.1
+ *  - Movido a src/components/ (refactorización arquitectónica T13).
+ * 
  * @version 1.0.0
  * @since 2026-09-10
  */
@@ -17,8 +24,13 @@
 // CONSTANTES
 // ================================================================
 
-/** Ruta del fragmento HTML del modal (raíz del proyecto) */
-const MODAL_HTML_PATH = 'modal-advertencia.html';
+/**
+ * Ruta absoluta del fragmento HTML del modal.
+ * Se usa '/' para que funcione correctamente tanto desde la raíz del servidor
+ * como desde cualquier subdirectorio de módulos (ej. modules/MXX-Nombre/).
+ * Con ruta relativa, el fetch fallaría con 404 desde subdirectorios.
+ */
+const MODAL_HTML_PATH = '/modal-advertencia.html';
 
 /** ID del contenedor del modal en el DOM */
 const MODAL_ID = 'modal-advertencia';

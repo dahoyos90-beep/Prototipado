@@ -200,8 +200,8 @@ export function init(contenedor: HTMLElement): void {
                     // Ver + Editar
                     accionesHTML = `
                         <div class="actions-cell">
-                            <button class="btn btn-sm btn-outline btn-ver-encuesta" data-id="${escaparHTML(t.id)}" title="Ver encuesta">👁️</button>
-                            <button class="btn btn-sm btn-outline btn-editar-encuesta" data-id="${escaparHTML(t.id)}" title="Editar encuesta">✏️</button>
+                            <button class="btn btn-sm btn-outline btn-ver-encuesta" data-id="${escaparHTML(t.id)}" title="Ver encuesta" aria-label="Ver encuesta">👁️</button>
+                            <button class="btn btn-sm btn-outline btn-editar-encuesta" data-id="${escaparHTML(t.id)}" title="Editar encuesta" aria-label="Editar encuesta">✏️</button>
                         </div>
                     `;
                 } else {

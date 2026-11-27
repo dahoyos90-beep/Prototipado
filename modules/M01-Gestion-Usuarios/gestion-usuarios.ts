@@ -331,8 +331,8 @@ export function init(contenedor: HTMLElement): void {
                 ? '—'
                 : `
                     <div class="actions-cell">
-                        <button class="btn btn-sm btn-outline btn-editar" data-id="${escaparHTML(u.id)}">✏️</button>
-                        <button class="btn btn-sm btn-danger btn-eliminar" data-id="${escaparHTML(u.id)}">🗑️</button>
+                        <button class="btn btn-sm btn-outline btn-editar" data-id="${escaparHTML(u.id)}" title="Editar usuario" aria-label="Editar usuario">✏️</button>
+                        <button class="btn btn-sm btn-danger btn-eliminar" data-id="${escaparHTML(u.id)}" title="Eliminar usuario" aria-label="Eliminar usuario">🗑️</button>
                     </div>
                 `;
 

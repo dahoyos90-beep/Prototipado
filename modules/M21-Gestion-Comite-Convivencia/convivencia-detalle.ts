@@ -32,6 +32,7 @@ import {
     formatearFecha,
     fechaActualISO
 } from '../../src/utils.js';
+import { haySesionActiva } from '../../src/auth.js';
 import {
     storageConvivencia,
     storageQuejasConvivencia,
@@ -119,6 +120,11 @@ let contenedorRaiz: HTMLElement | null = null;
  * Arranca el módulo (busca el contenedor y llama a init).
  */
 function arrancar(): void {
+    // Verificar sesión activa antes de mostrar contenido protegido
+    if (!haySesionActiva()) {
+        window.location.href = '../../login.html';
+        return;
+    }
     const contenedor = document.querySelector('#convivencia-detalle-container') as HTMLElement | null;
 
     if (!contenedor) {
@@ -197,10 +203,15 @@ function init(contenedor: HTMLElement): void {
 }
 
 /**
- * Carga el CSS del módulo dinámicamente.
+ * Carga el CSS del módulo dinámicamente si no está presente.
  */
 function cargarCSSModulo(): void {
     if (document.getElementById(CSS_LINK_ID)) return;
+
+    // Verificar si ya existe un link en el DOM que apunte al CSS del módulo
+    const links = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'));
+    const yaCargado = links.some(l => l.href.includes('convivencia-detalle.css'));
+    if (yaCargado) return;
 
     const link = document.createElement('link');
     link.id = CSS_LINK_ID;

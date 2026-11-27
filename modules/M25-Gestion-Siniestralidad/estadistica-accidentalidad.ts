@@ -73,7 +73,7 @@ import {
     validarRegistroMensual
 } from '../../src/siniestralidad-utils.js';
 import { exportarModulo } from '../../src/exportar-excel.js';
-import { obtenerUsuarioSesion } from '../../src/auth.js';
+import { obtenerUsuarioSesion, haySesionActiva } from '../../src/auth.js';
 import type { IConfiguracionSiniestralidad, JornadaReferencia } from '../../src/interfaces/IConfiguracionSiniestralidad.js';
 import type { IRegistroMensualSiniestralidad } from '../../src/interfaces/IRegistroMensualSiniestralidad.js';
 import type { EscenarioJornada, IIndicadoresMensualesSiniestralidad } from '../../src/interfaces/IIndicadoresMensualesSiniestralidad.js';
@@ -153,6 +153,11 @@ let subTabActiva: 'meses' | 'consolidado' | 'estadisticas' | 'analisis' = 'meses
 // ================================================================
 
 function arrancar(): void {
+    // Verificar sesión activa antes de mostrar contenido protegido
+    if (!haySesionActiva()) {
+        window.location.href = '../../login.html';
+        return;
+    }
     const contenedor = document.getElementById('estadistica-accidentalidad-container');
     if (!contenedor) {
         console.error('❌ M25 Estadística: No se encontró #estadistica-accidentalidad-container.');
@@ -328,7 +333,11 @@ function cargarOCrearAnalisis(configId: string): IAnalisisTrimestralSiniestralid
 // ================================================================
 
 function cargarCSSModulo(): void {
+    // Verificar por ID (asignado en el <link> estático del HTML)
     if (document.getElementById(CSS_LINK_ID)) return;
+    // Doble seguro: verificar si ya existe un <link> apuntando al mismo CSS
+    const links = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'));
+    if (links.some(l => l.href.includes('estadistica-accidentalidad.css'))) return;
     const link = document.createElement('link');
     link.id = CSS_LINK_ID;
     link.rel = 'stylesheet';

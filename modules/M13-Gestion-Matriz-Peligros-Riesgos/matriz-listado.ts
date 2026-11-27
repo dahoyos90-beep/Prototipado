@@ -103,7 +103,7 @@ export function init(contenedor: HTMLElement): void {
                     <p><strong>Motivo:</strong> ${escaparHTML(matriz.motivoActualizacion || 'Sin motivo registrado')}</p>
                 </div>
                 <div class="matriz-item-acciones">
-                    <button class="btn btn-sm btn-outline btn-ver-stats" data-id="${escaparHTML(matriz.id)}" title="Ver estadísticas">📊</button>
+                    <button class="btn btn-sm btn-outline btn-ver-stats" data-id="${escaparHTML(matriz.id)}" title="Ver estadísticas" aria-label="Ver estadísticas">📊</button>
                     <button class="btn btn-sm btn-outline btn-editar" data-id="${escaparHTML(matriz.id)}">✏️ Editar</button>
                     <button class="btn btn-sm btn-danger btn-eliminar" data-id="${escaparHTML(matriz.id)}">🗑️ Eliminar</button>
                 </div>

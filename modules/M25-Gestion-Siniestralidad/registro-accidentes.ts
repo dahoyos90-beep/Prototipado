@@ -50,7 +50,7 @@ import {
 } from '../../src/storage.js';
 import { validarRegistroNominal } from '../../src/siniestralidad-utils.js';
 import { exportarModulo } from '../../src/exportar-excel.js';
-import { obtenerUsuarioSesion } from '../../src/auth.js';
+import { obtenerUsuarioSesion, haySesionActiva } from '../../src/auth.js';
 import type {
     ISiniestro,
     TipoSiniestro,
@@ -114,6 +114,11 @@ let modoWizard: ModoWizard = 'nuevo';
 // ================================================================
 
 function arrancar(): void {
+    // Verificar sesión activa antes de mostrar contenido protegido
+    if (!haySesionActiva()) {
+        window.location.href = '../../login.html';
+        return;
+    }
     const contenedor = document.getElementById('registro-accidentes-container');
     if (!contenedor) {
         console.error('❌ M25 Registro: No se encontró #registro-accidentes-container.');
@@ -181,7 +186,11 @@ function cargarRegistros(): void {
 }
 
 function cargarCSSModulo(): void {
+    // Verificar por ID (asignado en el <link> estático del HTML)
     if (document.getElementById(CSS_LINK_ID)) return;
+    // Doble seguro: verificar si ya existe un <link> apuntando al mismo CSS
+    const links = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'));
+    if (links.some(l => l.href.includes('registro-accidentes.css'))) return;
     const link = document.createElement('link');
     link.id = CSS_LINK_ID;
     link.rel = 'stylesheet';
@@ -500,9 +509,9 @@ function construirFila(r: ISiniestro): string {
             <td>${r.actividadAseo ? '✓' : '—'}</td>
             <td>${r.actividadAjusteHoras ? '✓' : '—'}</td>
             <td class="sticky-col col-acciones">
-                <button class="btn btn-sm btn-outline btn-ver-registro" data-id="${escaparHTML(r.id)}" type="button" title="Ver detalle">👁️</button>
-                <button class="btn btn-sm btn-outline btn-editar-registro" data-id="${escaparHTML(r.id)}" type="button" title="Editar">✏️</button>
-                <button class="btn btn-sm btn-danger btn-eliminar-registro" data-id="${escaparHTML(r.id)}" type="button" title="Eliminar">🗑️</button>
+                <button class="btn btn-sm btn-outline btn-ver-registro" data-id="${escaparHTML(r.id)}" type="button" title="Ver detalle" aria-label="Ver detalle del registro">👁️</button>
+                <button class="btn btn-sm btn-outline btn-editar-registro" data-id="${escaparHTML(r.id)}" type="button" title="Editar" aria-label="Editar registro">✏️</button>
+                <button class="btn btn-sm btn-danger btn-eliminar-registro" data-id="${escaparHTML(r.id)}" type="button" title="Eliminar" aria-label="Eliminar registro">🗑️</button>
             </td>
         </tr>
     `;

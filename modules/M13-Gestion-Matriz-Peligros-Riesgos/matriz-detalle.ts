@@ -17,6 +17,7 @@ import type { IRiesgo } from '../../src/interfaces/index.js';
 import { storageMatrices, storageRiesgos } from '../../src/storage.js';
 import { escaparHTML, generarIdUnico } from '../../src/utils.js';
 import { obtenerEmpresaActiva } from '../../src/session-manager.js';
+import { haySesionActiva } from '../../src/auth.js';
 
 // ================================================================
 // CATÁLOGO DE PELIGROS (Anexo A GTC 45)
@@ -474,6 +475,11 @@ function htmlGuia(): string {
 // ================================================================
 
 function arrancar(): void {
+    // Verificar sesión activa antes de mostrar contenido protegido
+    if (!haySesionActiva()) {
+        window.location.href = '../../login.html';
+        return;
+    }
     const contenedor = document.querySelector('#matriz-detalle-container') as HTMLElement | null;
     if (!contenedor) {
         console.error('❌ No se encontró el contenedor #matriz-detalle-container.');

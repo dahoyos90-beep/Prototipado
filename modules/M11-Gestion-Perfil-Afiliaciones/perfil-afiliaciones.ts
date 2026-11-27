@@ -116,6 +116,10 @@ export function init(contenedor: HTMLElement): void {
         });
         if (id === 'estadisticas') renderizarEstadisticasJerarquicas();
         if (id === 'soportes') renderizarSoportes();
+        // El formulario de perfil es largo: al cambiar de pestaña se vuelve arriba
+        // para no quedar mirando un espacio vacío debajo de una lista corta.
+        document.getElementById('app-main')?.scrollTo({ top: 0 });
+        window.scrollTo({ top: 0 });
     }
 
     tabButtons.forEach(btn => {
@@ -235,13 +239,13 @@ export function init(contenedor: HTMLElement): void {
             if (!esRolEmpresa) {
                 const acciones: string[] = [];
                 if (estado === 'Activo') {
-                    acciones.push(`<button class="btn btn-sm btn-outline btn-editar-trabajador" data-id="${escaparHTML(t.id)}" title="Editar">✏️</button>`);
-                    acciones.push(`<button class="btn btn-sm btn-warning btn-retirar" data-id="${escaparHTML(t.id)}" title="Marcar retiro">🚪</button>`);
+                    acciones.push(`<button class="btn btn-sm btn-outline btn-editar-trabajador" data-id="${escaparHTML(t.id)}" title="Editar" aria-label="Editar trabajador">✏️</button>`);
+                    acciones.push(`<button class="btn btn-sm btn-warning btn-retirar" data-id="${escaparHTML(t.id)}" title="Marcar retiro" aria-label="Marcar retiro del trabajador">🚪</button>`);
                 } else if (estado === 'Inactivo') {
-                    acciones.push(`<button class="btn btn-sm btn-outline btn-editar-trabajador" data-id="${escaparHTML(t.id)}" title="Editar">✏️</button>`);
-                    acciones.push(`<button class="btn btn-sm btn-success btn-reactivar" data-id="${escaparHTML(t.id)}" title="Reactivar">▶️</button>`);
+                    acciones.push(`<button class="btn btn-sm btn-outline btn-editar-trabajador" data-id="${escaparHTML(t.id)}" title="Editar" aria-label="Editar trabajador">✏️</button>`);
+                    acciones.push(`<button class="btn btn-sm btn-success btn-reactivar" data-id="${escaparHTML(t.id)}" title="Reactivar" aria-label="Reactivar trabajador">▶️</button>`);
                 } else {
-                    acciones.push(`<button class="btn btn-sm btn-success btn-reactivar" data-id="${escaparHTML(t.id)}" title="Reactivar">▶️</button>`);
+                    acciones.push(`<button class="btn btn-sm btn-success btn-reactivar" data-id="${escaparHTML(t.id)}" title="Reactivar" aria-label="Reactivar trabajador">▶️</button>`);
                 }
                 accionesHTML = `<div class="actions-cell">${acciones.join(' ')}</div>`;
             }
@@ -433,6 +437,55 @@ export function init(contenedor: HTMLElement): void {
         return Array.from(c.querySelectorAll('input[type="checkbox"]:checked')).map(cb => (cb as HTMLInputElement).value);
     }
 
+    // Opciones que no pueden convivir con otras en una selección múltiple.
+    const VALORES_EXCLUYENTES = ['Ninguna', 'Ninguno', 'No sabe / No responde'];
+
+    /**
+     * En las listas de selección múltiple, "Ninguna", "Ninguno" y
+     * "No sabe / No responde" son excluyentes: al marcarlas se desmarcan las
+     * demás, y al marcar cualquier otra opción se desmarcan ellas.
+     */
+    function configurarExclusividad(sel: string): void {
+        const c = qs(sel) as HTMLElement | null;
+        if (!c) return;
+        c.addEventListener('change', (event) => {
+            const cb = event.target as HTMLInputElement;
+            if (!cb || cb.type !== 'checkbox' || !cb.checked) return;
+            const esExcluyente = VALORES_EXCLUYENTES.includes(cb.value);
+            c.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach(otro => {
+                if (otro === cb) return;
+                if (esExcluyente || VALORES_EXCLUYENTES.includes(otro.value)) otro.checked = false;
+            });
+        });
+    }
+
+    /**
+     * Muestra un aviso temporal al inicio de la pestaña "Trabajadores".
+     * Se usa después de guardar: el aviso de la pestaña "Perfil" queda oculto
+     * en cuanto se vuelve a la lista.
+     */
+    function mostrarAvisoEnLista(msg: string, tipo: 'success' | 'error'): void {
+        const pestana = qs('#tab-trabajadores') as HTMLElement | null;
+        if (!pestana) return;
+        let aviso = document.getElementById('aviso-lista-trabajadores');
+        if (!aviso) {
+            aviso = document.createElement('div');
+            aviso.id = 'aviso-lista-trabajadores';
+            aviso.setAttribute('role', 'status');
+            pestana.prepend(aviso);
+        }
+        const ok = tipo === 'success';
+        aviso.textContent = msg;
+        aviso.style.cssText =
+            'display:block;margin-bottom:var(--spacing-md);padding:var(--spacing-md);' +
+            'border-radius:var(--radius-md);' +
+            `border-left:4px solid ${ok ? '#059669' : '#DC2626'};` +
+            `background-color:${ok ? '#D1FAE5' : '#FEE2E2'};` +
+            `color:${ok ? '#065F46' : '#991B1B'};`;
+        const el = aviso;
+        window.setTimeout(() => { el.style.display = 'none'; }, 4000);
+    }
+
     function obtenerDatosFormulario(): ISociodemografico {
         const id = (qs('#perfil-cedula') as HTMLInputElement).value.trim();
         const nombre = (qs('#perfil-nombre') as HTMLInputElement).value.trim();
@@ -536,10 +589,10 @@ export function init(contenedor: HTMLElement): void {
         if (cajaFile) trabajador.cajaCompensacionSoporte = await leerArchivoComoBase64(cajaFile);
 
         if (guardarTrabajador(trabajador)) {
-            mostrarMensaje('Perfil guardado correctamente.', 'success');
             limpiarFormulario();
             renderizarTrabajadores();
             mostrarPestana('trabajadores');
+            mostrarAvisoEnLista('Perfil guardado correctamente.', 'success');
         } else {
             mostrarMensaje('Error al guardar el perfil.', 'error');
         }
@@ -550,13 +603,13 @@ export function init(contenedor: HTMLElement): void {
         perfilTitulo.textContent = 'Nuevo Perfil Sociodemográfico';
         const idInput = qs('#perfil-trabajador-id') as HTMLInputElement | null;
         if (idInput) idInput.value = '';
-        ['#perfil-eps-soporte','#perfil-arl-soporte','#perfil-afp-soporte','#perfil-caja-soporte'].forEach(s => {
+        ['#perfil-eps-soporte', '#perfil-arl-soporte', '#perfil-afp-soporte', '#perfil-caja-soporte'].forEach(s => {
             const el = qs(s) as HTMLInputElement | null;
             if (el) el.value = '';
         });
         document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
     }
-        // ================================================================
+    // ================================================================
     // ESTADÍSTICAS JERÁRQUICAS (SUB-SUBTABS)
     // ================================================================
 
@@ -774,8 +827,10 @@ export function init(contenedor: HTMLElement): void {
     // EVENTOS FINALES
     // ================================================================
 
-    // Clic en fila de trabajadores para ver encuestas
-    tbodyTrabajadores.addEventListener('click', (event) => {
+    // Doble clic en una fila de trabajadores para ver sus encuestas.
+    // (Antes bastaba un clic en cualquier parte de la fila y la pantalla saltaba
+    // a la pestaña de encuestas sin avisar.)
+    tbodyTrabajadores.addEventListener('dblclick', (event) => {
         const target = event.target as HTMLElement;
 
         // Si el clic fue en un botón, no procesar como "selección de trabajador"
@@ -795,6 +850,10 @@ export function init(contenedor: HTMLElement): void {
             }
         }
     });
+
+    // Selección múltiple: "Ninguna" / "Ninguno" / "No sabe / No responde" son excluyentes
+    ['#perfil-enfermedades', '#perfil-molestias', '#perfil-discapacidad',
+        '#perfil-accidentes', '#perfil-riesgos'].forEach(configurarExclusividad);
 
     // Submit del formulario de perfil
     formPerfil.addEventListener('submit', handleSubmitForm);

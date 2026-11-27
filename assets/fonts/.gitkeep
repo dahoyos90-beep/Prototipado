@@ -1,0 +1,9 @@
+# Carpeta reservada para fuentes tipográficas personalizadas.
+#
+# El proyecto SG-SST Manager actualmente utiliza las fuentes del sistema
+# operativo (Inter, Segoe UI, system-ui) declaradas en css/global.css.
+#
+# Si en el futuro se decide incorporar fuentes web propias (.woff2, .woff),
+# deben colocarse aquí y referenciarse mediante @font-face en css/global.css.
+#
+# Este archivo .gitkeep existe únicamente para que Git rastree la carpeta vacía.

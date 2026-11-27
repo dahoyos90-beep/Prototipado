@@ -1,5 +1,5 @@
 /**
- * src/interfaces/modal-seleccion-empresa.ts
+ * src/components/modal-seleccion-empresa.ts
  * 
  * Modal para que el usuario (Profesional) seleccione la empresa activa
  * al iniciar sesión. Reemplaza el placeholder window.prompt() de app.ts.
@@ -12,6 +12,13 @@
  * - Cancelación por botón, tecla Escape o click fuera del modal.
  * - Cero alert() / prompt() nativos.
  * 
+ * Movido desde src/interfaces/ → src/components/ (T13 de auditoría):
+ * src/interfaces/ debe contener solo definiciones de tipos e interfaces TS,
+ * no controladores de UI con lógica DOM.
+ * 
+ * @version 1.1.1
+ *  - Movido a src/components/ (refactorización arquitectónica T13).
+ * 
  * @version 1.1.0
  *  - Restaurada la verificación por NIT: al elegir una empresa, el usuario
  *    debe escribir el NIT para confirmar antes de habilitar "Ingresar".
@@ -20,7 +27,7 @@
  * @since 2026-10-09
  */
 
-import type { IEmpresa } from './IEmpresa.js';
+import type { IEmpresa } from '../interfaces/IEmpresa.js';
 
 // ================================================================
 // TIPOS

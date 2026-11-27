@@ -5,7 +5,13 @@
   "scripts": {
     "build": "tsc",
     "watch": "tsc --watch",
-    "start": "npm run watch & npx serve ."
+    "serve": "npx serve .",
+    "start": "npm run build && npx serve .",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
@@ -18,8 +24,5 @@
     "globals": "^15.9.0",
     "prettier": "^3.3.3",
     "typescript": "^5.9.3"
-  },
-  "dependencies": {
-    "xlsx": "^0.18.5"
   }
 }

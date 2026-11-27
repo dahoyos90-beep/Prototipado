@@ -26,6 +26,7 @@
  */
 
 import { qsTipo, escaparHTML, formatearFecha, fechaActualISO } from '../../src/utils.js';
+import { haySesionActiva } from '../../src/auth.js';
 import {
     storageComites,
     storageActasReunion,
@@ -79,6 +80,11 @@ let contenedorRaiz: HTMLElement | null = null;
  * Arranca el módulo (busca el contenedor y llama a init).
  */
 function arrancar(): void {
+    // Verificar sesión activa antes de mostrar contenido protegido
+    if (!haySesionActiva()) {
+        window.location.href = '../../login.html';
+        return;
+    }
     const contenedor = document.querySelector('#comite-detalle-container') as HTMLElement | null;
 
     if (!contenedor) {
@@ -1240,7 +1246,7 @@ function filaCapacitacionHTML(cap?: ICapacitacionComite): string {
             <td><input type="text" data-cap-campo="tema" value="${escaparHTML(tema)}" placeholder="Tema" /></td>
             <td><input type="text" data-cap-campo="instructor" value="${escaparHTML(instructor)}" placeholder="Instructor" /></td>
             <td style="text-align:center;">
-                <button class="btn btn-sm btn-danger btn-eliminar-cap" type="button">🗑️</button>
+                <button class="btn btn-sm btn-danger btn-eliminar-cap" type="button" title="Eliminar capacitación" aria-label="Eliminar capacitación">🗑️</button>
             </td>
         </tr>
     `;
@@ -1259,7 +1265,7 @@ function agregarFilaCapacitacion(): void {
         <td><input type="text" data-cap-campo="tema" placeholder="Tema" /></td>
         <td><input type="text" data-cap-campo="instructor" placeholder="Instructor" /></td>
         <td style="text-align:center;">
-            <button class="btn btn-sm btn-danger btn-eliminar-cap" type="button">🗑️</button>
+            <button class="btn btn-sm btn-danger btn-eliminar-cap" type="button" title="Eliminar capacitación" aria-label="Eliminar capacitación">🗑️</button>
         </td>
     `;
     tbody.appendChild(fila);
@@ -1548,7 +1554,7 @@ function abrirModalNuevaActa(): void {
                     <input type="text" class="cmp-descripcion" placeholder="Descripción del compromiso" />
                     <input type="text" class="cmp-responsable" placeholder="Responsable" />
                     <input type="date" class="cmp-fecha" value="${fechaActualISO()}" />
-                    <button type="button" class="btn btn-sm btn-danger btn-eliminar-compromiso">🗑️</button>
+                    <button type="button" class="btn btn-sm btn-danger btn-eliminar-compromiso" title="Eliminar compromiso" aria-label="Eliminar compromiso">🗑️</button>
                 </div>
             </div>
             <button id="btn-agregar-compromiso" class="btn btn-sm btn-outline" type="button" style="margin-top:0.5rem;">
@@ -1588,7 +1594,7 @@ function agregarFilaCompromiso(): void {
         <input type="text" class="cmp-descripcion" placeholder="Descripción del compromiso" />
         <input type="text" class="cmp-responsable" placeholder="Responsable" />
         <input type="date" class="cmp-fecha" value="${fechaActualISO()}" />
-        <button type="button" class="btn btn-sm btn-danger btn-eliminar-compromiso">🗑️</button>
+        <button type="button" class="btn btn-sm btn-danger btn-eliminar-compromiso" title="Eliminar compromiso" aria-label="Eliminar compromiso">🗑️</button>
     `;
     container.appendChild(fila);
 

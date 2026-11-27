@@ -567,18 +567,21 @@ function construirFilaTabla(ind: IIndicador): string {
                     class="btn btn-sm btn-primary btn-nuevo-resultado"
                     data-indicador-id="${escaparHTML(ind.id)}"
                     title="Registrar resultado"
+                    aria-label="Registrar resultado"
                     type="button"
                 >➕</button>
                 <button
                     class="btn btn-sm btn-outline btn-ver-indicador"
                     data-indicador-id="${escaparHTML(ind.id)}"
                     title="Ver detalle"
+                    aria-label="Ver detalle del indicador"
                     type="button"
                 >👁️</button>
                 <button
                     class="btn btn-sm btn-danger btn-eliminar-indicador"
                     data-indicador-id="${escaparHTML(ind.id)}"
                     title="Eliminar indicador"
+                    aria-label="Eliminar indicador"
                     type="button"
                 >🗑️</button>
             </td>
@@ -706,6 +709,8 @@ function construirItemResultado(r: IResultadoIndicador, ind: IIndicador): string
             <button
                 class="btn btn-sm btn-danger btn-eliminar-resultado"
                 data-resultado-id="${escaparHTML(r.id)}"
+                title="Eliminar resultado"
+                aria-label="Eliminar resultado"
                 type="button"
             >🗑️</button>
         </div>
